@@ -19,6 +19,8 @@ export type Database = {
           advance_paid: number
           balance_amount: number
           booking_status: Database["public"]["Enums"]["booking_status"]
+          cancellation_reason: string | null
+          cancelled_at: string | null
           created_at: string
           date: string
           duration_hours: number
@@ -36,6 +38,8 @@ export type Database = {
           advance_paid?: number
           balance_amount?: number
           booking_status?: Database["public"]["Enums"]["booking_status"]
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
           created_at?: string
           date: string
           duration_hours: number
@@ -53,6 +57,8 @@ export type Database = {
           advance_paid?: number
           balance_amount?: number
           booking_status?: Database["public"]["Enums"]["booking_status"]
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
           created_at?: string
           date?: string
           duration_hours?: number
@@ -264,6 +270,8 @@ export type Database = {
           description: string | null
           id: string
           images: string[]
+          latitude: number | null
+          longitude: number | null
           name: string
           open_time: string
           owner_id: string | null
@@ -284,6 +292,8 @@ export type Database = {
           description?: string | null
           id?: string
           images?: string[]
+          latitude?: number | null
+          longitude?: number | null
           name: string
           open_time?: string
           owner_id?: string | null
@@ -304,6 +314,8 @@ export type Database = {
           description?: string | null
           id?: string
           images?: string[]
+          latitude?: number | null
+          longitude?: number | null
           name?: string
           open_time?: string
           owner_id?: string | null
