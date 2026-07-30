@@ -37,18 +37,3 @@ export const adminStats = createServerFn({ method: "GET" })
     const revenue = (p.data ?? []).reduce((s: number, x: any) => s + Number(x.amount ?? 0), 0);
     return { venues: v.count ?? 0, bookings: b.count ?? 0, users: r.count ?? 0, revenue };
   });
-
-export const promoteToAdmin = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((raw: unknown) => z.object({ code: z.string() }).parse(raw))
-  .handler(async ({ data, context }) => {
-    const { data: existing } = await context.supabase.from("user_roles").select("id").eq("role", "admin").limit(1);
-    if (existing && existing.length > 0) {
-      const { data: me } = await context.supabase.from("user_roles").select("id").eq("user_id", context.userId).eq("role", "admin").maybeSingle();
-      if (!me) throw new Error("Only an admin can promote others");
-    }
-    const expected = process.env.ADMIN_BOOTSTRAP_CODE ?? "playden-admin-2026";
-    if (data.code !== expected) throw new Error("Invalid code");
-    await context.supabase.from("user_roles").upsert({ user_id: context.userId, role: "admin" as any }, { onConflict: "user_id,role" });
-    return { ok: true };
-  });

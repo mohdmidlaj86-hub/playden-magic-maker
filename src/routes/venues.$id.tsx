@@ -7,7 +7,7 @@ import { createBooking, confirmBooking } from "@/lib/bookings.functions";
 import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";
 import { submitReview } from "@/lib/reviews.functions";
 import { supabase } from "@/integrations/supabase/client";
-import { Star, MapPin, CheckCircle2, X } from "lucide-react";
+import { Star, MapPin, CheckCircle2, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/venues/$id")({
@@ -27,6 +27,7 @@ function VenuePage() {
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [photoIdx, setPhotoIdx] = useState(0);
   const [session, setSession] = useState<{ userId: string } | null>(null);
   useEffect(() => { supabase.auth.getSession().then(({ data }) => setSession(data.session ? { userId: data.session.user.id } : null)); }, []);
 
@@ -79,26 +80,53 @@ function VenuePage() {
 
   if (!data) return <div className="max-w-7xl mx-auto px-6 py-20 text-center text-muted-2">Loading...</div>;
   const { venue, reviews } = data;
+  const photos: string[] = (venue.images && venue.images.length ? venue.images : ["https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200"]);
   const total = selectedSlots.length * Number(venue.price_per_hour);
   const advance = Math.round(total * 0.2);
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-        <img src={venue.images?.[0]} alt={venue.name} className="w-full h-80 object-cover rounded-2xl" />
-        <img src={venue.images?.[1] ?? venue.images?.[0]} alt="" className="w-full h-80 object-cover rounded-2xl hidden md:block" />
-      </div>
-
-      <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid lg:grid-cols-5 gap-8">
+        {/* LEFT — info + booking */}
+        <div className="lg:col-span-3 space-y-6 order-2 lg:order-1">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="chip-gold">{venue.sport}</span>
               <span className="chip"><Star className="w-3 h-3 fill-current" /> {Number(venue.rating).toFixed(1)} ({venue.review_count})</span>
             </div>
-            <h1 className="font-display text-4xl font-bold mb-2">{venue.name}</h1>
+            <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">{venue.name}</h1>
             <p className="text-muted-2 flex items-center gap-1"><MapPin className="w-4 h-4" /> {venue.address}</p>
           </div>
+
+          <div className="card-surface p-6">
+            <div className="flex items-baseline gap-2 mb-4">
+              <span className="font-display text-3xl font-bold text-g">₹{Number(venue.price_per_hour).toLocaleString()}</span>
+              <span className="text-sm text-muted-2">/ hour</span>
+            </div>
+            <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Date</label>
+            <input type="date" value={selectedDate} min={new Date().toISOString().slice(0,10)} onChange={(e) => { setSelectedDate(e.target.value); setSelectedSlots([]); }} className="input-dark mb-4" />
+            <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Time slots</label>
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-60 overflow-auto pr-1">
+              {slots.map((s: any) => {
+                const selected = selectedSlots.includes(s.id);
+                return (
+                  <button key={s.id} disabled={s.is_booked} onClick={() => setSelectedSlots((p) => p.includes(s.id) ? p.filter(x=>x!==s.id) : [...p, s.id])} className={`text-xs py-2 rounded-lg border transition ${s.is_booked ? "opacity-30 line-through cursor-not-allowed border-white/5" : selected ? "bg-g text-d0 border-g font-bold" : "border-white/10 hover:border-g/50"}`}>{s.start_time.slice(0,5)}</button>
+                );
+              })}
+            </div>
+            {selectedSlots.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-white/5 space-y-2 text-sm">
+                <div className="flex justify-between"><span className="text-muted-2">{selectedSlots.length}h × ₹{venue.price_per_hour}</span><span>₹{total}</span></div>
+                <div className="flex justify-between font-bold text-white"><span>Advance (20%)</span><span className="text-g">₹{advance}</span></div>
+                <div className="flex justify-between text-xs text-muted-2"><span>Balance at venue</span><span>₹{total - advance}</span></div>
+              </div>
+            )}
+            <button onClick={() => bookMut.mutate()} disabled={selectedSlots.length === 0 || bookMut.isPending} className="btn-primary w-full mt-4">
+              {bookMut.isPending ? "Processing..." : selectedSlots.length ? `Book & pay ₹${advance}` : "Select slots"}
+            </button>
+            {!session && <p className="text-xs text-muted-2 text-center mt-2">You'll be asked to sign in</p>}
+          </div>
+
           <div className="card-surface p-6">
             <h2 className="font-display text-xl font-semibold mb-3">About</h2>
             <p className="text-muted-2">{venue.description}</p>
@@ -132,34 +160,35 @@ function VenuePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-1">
-          <div className="card-surface p-6 sticky top-20">
-            <div className="flex items-baseline gap-2 mb-4">
-              <span className="font-display text-3xl font-bold text-g">₹{Number(venue.price_per_hour).toLocaleString()}</span>
-              <span className="text-sm text-muted-2">/ hour</span>
+        {/* RIGHT — photo gallery */}
+        <div className="lg:col-span-2 order-1 lg:order-2">
+          <div className="sticky top-20 space-y-3">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-d2">
+              <img src={photos[photoIdx]} alt={venue.name} className="w-full h-full object-cover" />
+              {photos.length > 1 && (
+                <>
+                  <button onClick={() => setPhotoIdx((i) => (i - 1 + photos.length) % photos.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center"><ChevronLeft className="w-5 h-5 text-white" /></button>
+                  <button onClick={() => setPhotoIdx((i) => (i + 1) % photos.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center"><ChevronRight className="w-5 h-5 text-white" /></button>
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                    {photos.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === photoIdx ? "bg-g w-6" : "bg-white/40 w-1.5"}`} />)}
+                  </div>
+                </>
+              )}
             </div>
-            <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Date</label>
-            <input type="date" value={selectedDate} min={new Date().toISOString().slice(0,10)} onChange={(e) => { setSelectedDate(e.target.value); setSelectedSlots([]); }} className="input-dark mb-4" />
-            <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Time slots</label>
-            <div className="grid grid-cols-3 gap-2 max-h-60 overflow-auto pr-1">
-              {slots.map((s: any) => {
-                const selected = selectedSlots.includes(s.id);
-                return (
-                  <button key={s.id} disabled={s.is_booked} onClick={() => setSelectedSlots((p) => p.includes(s.id) ? p.filter(x=>x!==s.id) : [...p, s.id])} className={`text-xs py-2 rounded-lg border transition ${s.is_booked ? "opacity-30 line-through cursor-not-allowed border-white/5" : selected ? "bg-g text-d0 border-g font-bold" : "border-white/10 hover:border-g/50"}`}>{s.start_time.slice(0,5)}</button>
-                );
-              })}
-            </div>
-            {selectedSlots.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-white/5 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-muted-2">{selectedSlots.length}h × ₹{venue.price_per_hour}</span><span>₹{total}</span></div>
-                <div className="flex justify-between font-bold text-white"><span>Advance (20%)</span><span className="text-g">₹{advance}</span></div>
-                <div className="flex justify-between text-xs text-muted-2"><span>Balance at venue</span><span>₹{total - advance}</span></div>
+            {photos.length > 1 && (
+              <div className="grid grid-cols-4 gap-2">
+                {photos.slice(0, 4).map((p, i) => (
+                  <button key={i} onClick={() => setPhotoIdx(i)} className={`aspect-square rounded-lg overflow-hidden border-2 transition ${i === photoIdx ? "border-g" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                    <img src={p} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
               </div>
             )}
-            <button onClick={() => bookMut.mutate()} disabled={selectedSlots.length === 0 || bookMut.isPending} className="btn-primary w-full mt-4">
-              {bookMut.isPending ? "Processing..." : selectedSlots.length ? `Book & pay ₹${advance}` : "Select slots"}
-            </button>
-            {!session && <p className="text-xs text-muted-2 text-center mt-2">You'll be asked to sign in</p>}
+            {venue.latitude && venue.longitude && (
+              <a href={`https://www.google.com/maps/search/?api=1&query=${venue.latitude},${venue.longitude}`} target="_blank" rel="noreferrer" className="btn-ghost w-full text-sm justify-center">
+                <MapPin className="w-4 h-4" /> Open in Maps
+              </a>
+            )}
           </div>
         </div>
       </div>

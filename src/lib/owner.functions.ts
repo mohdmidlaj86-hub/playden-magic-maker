@@ -14,6 +14,8 @@ export const createVenue = createServerFn({ method: "POST" })
     images: z.array(z.string().url()).max(6).default([]),
     tags: z.array(z.string().max(30)).max(10).default([]),
     amenities: z.array(z.string().max(30)).max(15).default([]),
+    latitude: z.number().min(-90).max(90).optional(),
+    longitude: z.number().min(-180).max(180).optional(),
   }).parse(raw))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { getMyRoles, updateProfile, requestOwnerRole } from "@/lib/roles.functions";
 import { myBookings, cancelBooking, myPayments } from "@/lib/bookings.functions";
 import { myVenues, createVenue, generateSlotsForVenue, ownerBookings, ownerStats } from "@/lib/owner.functions";
-import { adminListVenues, adminSetVenueStatus, adminStats, promoteToAdmin } from "@/lib/admin.functions";
+import { adminListVenues, adminSetVenueStatus, adminStats } from "@/lib/admin.functions";
 import { toast } from "sonner";
 import { Calendar, Wallet, Building2, User, ShieldCheck, Plus, X, CheckCircle2, XCircle, ClipboardCheck } from "lucide-react";
 
@@ -84,7 +84,7 @@ function CustomerView() {
                 <div className="text-right">
                   <div className="font-bold text-g">₹{b.total_amount}</div>
                   <div className="text-xs text-muted-2 capitalize">{b.booking_status}</div>
-                  {b.booking_status === "confirmed" && <button onClick={async () => { await cancelFn({ data: { bookingId: b.id } }); toast.success("Cancelled"); qc.invalidateQueries(); }} className="text-xs text-red hover:underline mt-1">Cancel</button>}
+                  {(b.booking_status === "confirmed" || b.booking_status === "pending") && <button onClick={async () => { const r = prompt("Reason for cancellation? (optional)") ?? undefined; await cancelFn({ data: { bookingId: b.id, reason: r } }); toast.success("Booking cancelled"); qc.invalidateQueries(); }} className="text-xs text-red hover:underline mt-1">Cancel</button>}
                 </div>
               </div>
             ))}
@@ -173,7 +173,7 @@ function OwnerView() {
 }
 
 function CreateVenueModal({ onClose, onDone, createFn }: any) {
-  const [f, setF] = useState({ name: "", sport: "Football", city: "Mumbai", address: "", description: "", price_per_hour: 800, images: "", tags: "", amenities: "" });
+  const [f, setF] = useState({ name: "", sport: "Football", city: "Kasaragod", address: "", description: "", price_per_hour: 800, images: "", tags: "", amenities: "", latitude: "", longitude: "" });
   const [busy, setBusy] = useState(false);
   const upd = (k: string) => (e: any) => setF({ ...f, [k]: e.target.value });
   return (
@@ -185,6 +185,8 @@ function CreateVenueModal({ onClose, onDone, createFn }: any) {
           images: f.images.split(",").map((s: string) => s.trim()).filter(Boolean),
           tags: f.tags.split(",").map((s: string) => s.trim()).filter(Boolean),
           amenities: f.amenities.split(",").map((s: string) => s.trim()).filter(Boolean),
+          latitude: f.latitude ? Number(f.latitude) : undefined,
+          longitude: f.longitude ? Number(f.longitude) : undefined,
         }});
         toast.success("Venue submitted for approval"); onDone();
       } catch (err: any) { toast.error(err.message); } finally { setBusy(false); } }}
@@ -194,12 +196,17 @@ function CreateVenueModal({ onClose, onDone, createFn }: any) {
           <input required maxLength={120} value={f.name} onChange={upd("name")} placeholder="Venue name" className="input-dark" />
           <div className="grid grid-cols-2 gap-3">
             <select value={f.sport} onChange={upd("sport")} className="input-dark">{["Cricket","Football","Badminton","Tennis","Basketball"].map(s => <option key={s}>{s}</option>)}</select>
-            <input value={f.city} onChange={upd("city")} placeholder="City" required className="input-dark" />
+            <input value={f.city} onChange={upd("city")} placeholder="Area (e.g. Uppala)" required className="input-dark" />
           </div>
           <input value={f.address} onChange={upd("address")} required placeholder="Full address" className="input-dark" />
+          <div className="grid grid-cols-2 gap-3">
+            <input value={f.latitude} onChange={upd("latitude")} placeholder="Latitude (e.g. 12.5010)" className="input-dark" />
+            <input value={f.longitude} onChange={upd("longitude")} placeholder="Longitude (e.g. 74.9890)" className="input-dark" />
+          </div>
+          <p className="text-xs text-muted-2 -mt-1">Tip: right-click your turf on Google Maps → click coordinates to copy.</p>
           <textarea value={f.description} onChange={upd("description")} placeholder="Description" rows={3} className="input-dark" />
           <input type="number" value={f.price_per_hour} onChange={upd("price_per_hour")} min={0} placeholder="Price per hour (INR)" required className="input-dark" />
-          <input value={f.images} onChange={upd("images")} placeholder="Image URLs (comma-separated)" className="input-dark" />
+          <input value={f.images} onChange={upd("images")} placeholder="Image URLs (comma-separated, up to 6)" className="input-dark" />
           <input value={f.tags} onChange={upd("tags")} placeholder="Tags e.g. 5v5, Floodlights" className="input-dark" />
           <input value={f.amenities} onChange={upd("amenities")} placeholder="Amenities e.g. Parking, Washroom" className="input-dark" />
           <button disabled={busy} className="btn-primary w-full">{busy ? "Submitting..." : "Submit for approval"}</button>
@@ -247,10 +254,8 @@ function AdminView() {
 function ProfileView({ me }: any) {
   const qc = useQueryClient();
   const updFn = useServerFn(updateProfile);
-  const promoteFn = useServerFn(promoteToAdmin);
   const [name, setName] = useState(me.profile.full_name ?? "");
   const [phone, setPhone] = useState(me.profile.phone ?? "");
-  const [adminCode, setAdminCode] = useState("");
   return (
     <div className="max-w-xl space-y-6">
       <div className="card-surface p-6">
@@ -261,17 +266,6 @@ function ProfileView({ me }: any) {
           <button onClick={async () => { await updFn({ data: { full_name: name, phone } }); toast.success("Saved"); qc.invalidateQueries({ queryKey: ["my-roles"] }); }} className="btn-primary">Save changes</button>
         </div>
       </div>
-      {!me.roles.includes("admin") && (
-        <div className="card-surface p-6">
-          <h3 className="font-display text-lg font-bold mb-1">Admin access</h3>
-          <p className="text-xs text-muted-2 mb-3">Enter the bootstrap code to become platform admin.</p>
-          <div className="flex gap-2">
-            <input value={adminCode} onChange={(e) => setAdminCode(e.target.value)} placeholder="Bootstrap code" className="input-dark flex-1" />
-            <button onClick={async () => { try { await promoteFn({ data: { code: adminCode } }); toast.success("You're an admin"); qc.invalidateQueries(); } catch (e: any) { toast.error(e.message); } }} className="btn-ghost">Promote</button>
-          </div>
-          <p className="text-xs text-muted mt-2 font-mono">Default: playden-admin-2026</p>
-        </div>
-      )}
     </div>
   );
 }

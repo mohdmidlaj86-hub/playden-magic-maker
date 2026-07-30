@@ -67,10 +67,10 @@ export const myBookings = createServerFn({ method: "GET" })
 
 export const cancelBooking = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((raw: unknown) => z.object({ bookingId: z.string().uuid() }).parse(raw))
+  .inputValidator((raw: unknown) => z.object({ bookingId: z.string().uuid(), reason: z.string().max(300).optional() }).parse(raw))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
-    await supabase.from("bookings").update({ booking_status: "cancelled" }).eq("id", data.bookingId).eq("user_id", userId);
+    await supabase.from("bookings").update({ booking_status: "cancelled", cancelled_at: new Date().toISOString(), cancellation_reason: data.reason ?? null }).eq("id", data.bookingId).eq("user_id", userId);
     await supabase.from("slots").update({ is_booked: false, booking_id: null }).eq("booking_id", data.bookingId);
     return { ok: true };
   });

@@ -1,1 +1,0 @@
-UPDATE public.venues SET city = 'Kasaragod' WHERE city IN ('kasaragod','MKasaragod','Mumbai');
