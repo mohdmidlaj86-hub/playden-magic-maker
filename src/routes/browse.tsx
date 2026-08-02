@@ -186,7 +186,10 @@ function KasaragodMap({ venues, userLoc }: { venues: any[]; userLoc: { lat: numb
         .addTo(layerRef.current);
     }
 
-    if (pts.length) mapRef.current.fitBounds(pts, { padding: [50, 50], maxZoom: 13 });
+    if (pts.length) {
+      mapRef.current.invalidateSize();
+      mapRef.current.fitBounds(pts, { padding: [50, 50], maxZoom: 13 });
+    }
   }, [ready, venues, userLoc]);
 
   return (
