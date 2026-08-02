@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { listVenues } from "@/lib/venues.functions";
 import { VenueCard } from "@/components/venue-card";
 import { Search, MapPin, Navigation } from "lucide-react";
@@ -16,7 +16,7 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/browse")({
   head: () => ({ meta: [
     { title: "Browse Turfs in Kasaragod — PlayDen" },
-    { name: "description", content: "Discover and book turfs across Kasaragod district — Uppala, Manjeshwar, Bekal, Cherkala, Kanhangad and more. See what's near you on the map." },
+    { name: "description", content: "Discover and book turfs across Kasaragod district — Uppala, Manjeshwar, Bekal, Cherkala, Kanhangad and more." },
     { property: "og:title", content: "Browse Turfs in Kasaragod — PlayDen" },
     { property: "og:description", content: "Real availability across Kasaragod district. Book instantly." },
   ] }),
@@ -75,7 +75,7 @@ function Browse() {
       <div className="mb-8">
         <div className="chip-gold inline-flex mb-3"><MapPin className="w-3 h-3" /> Kasaragod, Kerala</div>
         <h1 className="font-display text-4xl font-bold mb-2">Turfs across Kasaragod district</h1>
-        <p className="text-muted-2">Real availability. Instant booking. See what's near you on the map.</p>
+        <p className="text-muted-2">Real availability. Instant booking. Filter by area, sport and price.</p>
       </div>
 
       <div className="card-surface p-4 mb-8 flex flex-col md:flex-row gap-3">
@@ -105,14 +105,12 @@ function Browse() {
         <button onClick={useMyLocation} className="btn-primary md:w-auto whitespace-nowrap"><Navigation className="w-4 h-4" /> Near me</button>
       </div>
 
-      <KasaragodMap venues={filtered} userLoc={userLoc} />
-
       {isLoading ? (
         <div className="text-center text-muted-2 py-20">Loading...</div>
       ) : filtered.length === 0 ? (
         <div className="card-surface p-12 text-center"><p className="text-muted-2">No venues match your filters.</p></div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((v: any) => (
             <div key={v.id} className="relative">
               <VenueCard v={v} />
@@ -123,81 +121,6 @@ function Browse() {
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-function KasaragodMap({ venues, userLoc }: { venues: any[]; userLoc: { lat: number; lng: number } | null }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<any>(null);
-  const layerRef = useRef<any>(null);
-  const LRef = useRef<any>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const L = (await import("leaflet")).default;
-      await import("leaflet/dist/leaflet.css");
-      if (cancelled || !ref.current || mapRef.current) return;
-      LRef.current = L;
-      const map = L.map(ref.current, { center: [KSD_CENTER.lat, KSD_CENTER.lng], zoom: 10, scrollWheelZoom: false });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        maxZoom: 19,
-      }).addTo(map);
-      mapRef.current = map;
-      layerRef.current = L.layerGroup().addTo(map);
-      setTimeout(() => map.invalidateSize(), 100);
-      setReady(true);
-    })();
-    return () => { cancelled = true; };
-  }, []);
-
-  useEffect(() => {
-    const L = LRef.current;
-    if (!ready || !L || !mapRef.current || !layerRef.current) return;
-    layerRef.current.clearLayers();
-    const pts: [number, number][] = [];
-
-    const dot = (color: string, size: number) =>
-      L.divIcon({
-        className: "",
-        html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid #04080c;box-shadow:0 0 0 3px ${color}33"></span>`,
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2],
-      });
-
-    venues.forEach((v) => {
-      if (!v.latitude || !v.longitude) return;
-      const lat = Number(v.latitude), lng = Number(v.longitude);
-      pts.push([lat, lng]);
-      L.marker([lat, lng], { icon: dot("#00e87a", 14), title: v.name })
-        .bindPopup(
-          `<div style="font-family:sans-serif;min-width:170px"><div style="font-weight:700;margin-bottom:2px">${v.name}</div><div style="font-size:12px;color:#556">${v.city} · ${v.sport}</div><div style="font-size:13px;margin-top:6px;color:#00845a;font-weight:700">₹${v.price_per_hour}/hr</div><a href="/venues/${v.id}" style="display:inline-block;margin-top:8px;background:#00e87a;color:#04080c;padding:6px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px">Book</a></div>`,
-        )
-        .addTo(layerRef.current);
-    });
-
-    if (userLoc) {
-      pts.push([userLoc.lat, userLoc.lng]);
-      L.marker([userLoc.lat, userLoc.lng], { icon: dot("#f5c518", 16), title: "You" })
-        .bindPopup("You are here")
-        .addTo(layerRef.current);
-    }
-
-    if (pts.length) {
-      mapRef.current.invalidateSize();
-      mapRef.current.fitBounds(pts, { padding: [50, 50], maxZoom: 13 });
-    }
-  }, [ready, venues, userLoc]);
-
-  return (
-    <div className="card-surface overflow-hidden mb-2 relative">
-      <div ref={ref} className="w-full h-[380px] z-0" />
-      <div className="absolute bottom-3 left-3 z-[400] chip-gold text-xs pointer-events-none">
-        <MapPin className="w-3 h-3" /> {venues.filter((v) => v.latitude && v.longitude).length} turfs on map
-      </div>
     </div>
   );
 }
