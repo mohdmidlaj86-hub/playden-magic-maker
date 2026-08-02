@@ -127,78 +127,74 @@ function Browse() {
   );
 }
 
-declare global { interface Window { google: any; initPlayDenMap?: () => void; } }
-
 function KasaragodMap({ venues, userLoc }: { venues: any[]; userLoc: { lat: number; lng: number } | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
-  const markersRef = useRef<any[]>([]);
+  const layerRef = useRef<any>(null);
+  const LRef = useRef<any>(null);
   const [ready, setReady] = useState(false);
-  const key = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY as string | undefined;
-  const channel = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID as string | undefined;
 
   useEffect(() => {
-    if (!key) return;
-    if ((window as any).google?.maps) { setReady(true); return; }
-    if (document.getElementById("gmaps-js")) return;
-    (window as any).initPlayDenMap = () => setReady(true);
-    const s = document.createElement("script");
-    s.id = "gmaps-js";
-    s.async = true;
-    s.src = `https://maps.googleapis.com/maps/api/js?key=${key}&loading=async&callback=initPlayDenMap${channel ? `&channel=${channel}` : ""}`;
-    document.body.appendChild(s);
-  }, [key, channel]);
+    let cancelled = false;
+    (async () => {
+      const L = (await import("leaflet")).default;
+      await import("leaflet/dist/leaflet.css");
+      if (cancelled || !ref.current || mapRef.current) return;
+      LRef.current = L;
+      const map = L.map(ref.current, { center: [KSD_CENTER.lat, KSD_CENTER.lng], zoom: 10, scrollWheelZoom: false });
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 19,
+      }).addTo(map);
+      mapRef.current = map;
+      layerRef.current = L.layerGroup().addTo(map);
+      setTimeout(() => map.invalidateSize(), 100);
+      setReady(true);
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
-    if (!ready || !ref.current) return;
-    if (!mapRef.current) {
-      mapRef.current = new window.google.maps.Map(ref.current, {
-        center: KSD_CENTER, zoom: 10,
-        styles: [
-          { elementType: "geometry", stylers: [{ color: "#0d1520" }] },
-          { elementType: "labels.text.stroke", stylers: [{ color: "#04080c" }] },
-          { elementType: "labels.text.fill", stylers: [{ color: "#8a95a5" }] },
-          { featureType: "road", elementType: "geometry", stylers: [{ color: "#1a2332" }] },
-          { featureType: "water", elementType: "geometry", stylers: [{ color: "#050a12" }] },
-          { featureType: "poi", stylers: [{ visibility: "off" }] },
-        ],
-        disableDefaultUI: true, zoomControl: true,
+    const L = LRef.current;
+    if (!ready || !L || !mapRef.current || !layerRef.current) return;
+    layerRef.current.clearLayers();
+    const pts: [number, number][] = [];
+
+    const dot = (color: string, size: number) =>
+      L.divIcon({
+        className: "",
+        html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid #04080c;box-shadow:0 0 0 3px ${color}33"></span>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
       });
-    }
-    markersRef.current.forEach((m) => m.setMap(null));
-    markersRef.current = [];
-    const bounds = new window.google.maps.LatLngBounds();
+
     venues.forEach((v) => {
       if (!v.latitude || !v.longitude) return;
-      const pos = { lat: Number(v.latitude), lng: Number(v.longitude) };
-      const marker = new window.google.maps.Marker({
-        position: pos, map: mapRef.current, title: v.name,
-        icon: { path: window.google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "#00e87a", fillOpacity: 1, strokeColor: "#04080c", strokeWeight: 2 },
-      });
-      const info = new window.google.maps.InfoWindow({
-        content: `<div style="color:#04080c;font-family:sans-serif;padding:4px 6px;min-width:180px"><div style="font-weight:700;margin-bottom:4px">${v.name}</div><div style="font-size:12px;color:#556">${v.city} · ${v.sport}</div><div style="font-size:13px;margin-top:6px;color:#00845a;font-weight:700">₹${v.price_per_hour}/hr</div><a href="/venues/${v.id}" style="display:inline-block;margin-top:8px;background:#00e87a;color:#04080c;padding:6px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px">Book</a></div>`,
-      });
-      marker.addListener("click", () => info.open({ anchor: marker, map: mapRef.current }));
-      markersRef.current.push(marker);
-      bounds.extend(pos);
+      const lat = Number(v.latitude), lng = Number(v.longitude);
+      pts.push([lat, lng]);
+      L.marker([lat, lng], { icon: dot("#00e87a", 14), title: v.name })
+        .bindPopup(
+          `<div style="font-family:sans-serif;min-width:170px"><div style="font-weight:700;margin-bottom:2px">${v.name}</div><div style="font-size:12px;color:#556">${v.city} · ${v.sport}</div><div style="font-size:13px;margin-top:6px;color:#00845a;font-weight:700">₹${v.price_per_hour}/hr</div><a href="/venues/${v.id}" style="display:inline-block;margin-top:8px;background:#00e87a;color:#04080c;padding:6px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px">Book</a></div>`,
+        )
+        .addTo(layerRef.current);
     });
+
     if (userLoc) {
-      const um = new window.google.maps.Marker({
-        position: userLoc, map: mapRef.current, title: "You",
-        icon: { path: window.google.maps.SymbolPath.CIRCLE, scale: 10, fillColor: "#f5c518", fillOpacity: 1, strokeColor: "#04080c", strokeWeight: 3 },
-      });
-      markersRef.current.push(um);
-      bounds.extend(userLoc);
+      pts.push([userLoc.lat, userLoc.lng]);
+      L.marker([userLoc.lat, userLoc.lng], { icon: dot("#f5c518", 16), title: "You" })
+        .bindPopup("You are here")
+        .addTo(layerRef.current);
     }
-    if (!bounds.isEmpty()) mapRef.current.fitBounds(bounds, 60);
+
+    if (pts.length) mapRef.current.fitBounds(pts, { padding: [50, 50], maxZoom: 13 });
   }, [ready, venues, userLoc]);
 
-  if (!key) {
-    return <div className="card-surface p-6 mb-4 text-sm text-muted-2 flex items-center gap-2"><MapPin className="w-4 h-4 text-g" /> Map unavailable — Google Maps key not configured.</div>;
-  }
   return (
-    <div className="card-surface overflow-hidden mb-2">
-      <div ref={ref} className="w-full h-[380px]" />
+    <div className="card-surface overflow-hidden mb-2 relative">
+      <div ref={ref} className="w-full h-[380px] z-0" />
+      <div className="absolute bottom-3 left-3 z-[400] chip-gold text-xs pointer-events-none">
+        <MapPin className="w-3 h-3" /> {venues.filter((v) => v.latitude && v.longitude).length} turfs on map
+      </div>
     </div>
   );
 }
