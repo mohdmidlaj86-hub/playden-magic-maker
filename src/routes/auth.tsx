@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { z } from "zod";
 import { toast } from "sonner";
-import logo from "@/assets/playden-logo.png.asset.json";
+import { BrandLockup } from "@/components/brand";
 
 const searchSchema = z.object({ mode: z.enum(["login","register"]).default("login"), next: z.string().optional() });
 
@@ -69,7 +69,7 @@ function AuthPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 bg-gradient-hero">
       <div className="card-surface p-8 w-full max-w-md animate-card-in">
         <div className="flex flex-col items-center mb-6">
-          <img src={logo.url} alt="PlayDen" className="h-14 w-14 object-contain mb-2" />
+          <BrandLockup size="lg" className="mb-3" />
           <h1 className="font-display text-3xl font-bold">{mode === "login" ? "Welcome back" : "Join PlayDen"}</h1>
           <p className="text-sm text-muted-2 mt-1">{mode === "login" ? "Sign in to your account" : "Book turfs. List venues."}</p>
         </div>
