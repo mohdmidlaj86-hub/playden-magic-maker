@@ -71,6 +71,9 @@
 @keyframes card-in { from{opacity:0;transform:translateY(32px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
 @keyframes glow-border { 0%,100%{border-color:rgba(0,232,122,.15)} 50%{border-color:rgba(0,232,122,.45)} }
 @keyframes badge-pop { 0%{transform:scale(.7);opacity:0} 70%{transform:scale(1.06)} 100%{transform:scale(1);opacity:1} }
+@keyframes brand-pulse { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(0,232,122,.25))} 50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(0,232,122,.5))} }
+@keyframes brand-spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
 
 :root {
   color-scheme: dark;
