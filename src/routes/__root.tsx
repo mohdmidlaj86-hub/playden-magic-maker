@@ -153,10 +153,7 @@ function SiteNav() {
   return (
     <header className="sticky top-0 z-40 glass border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo.url} alt="PlayDen" className="h-10 w-10 object-contain" />
-          <span className="font-display text-xl font-bold tracking-tight text-white hidden sm:inline">PlayDen</span>
-        </Link>
+        <BrandLink size="md" className="shrink-0" />
         <nav className="hidden md:flex items-center gap-1">
           <Link to="/" className={linkCls("/")}>Home</Link>
           <Link to="/browse" className={linkCls("/browse")}>Browse</Link>
@@ -194,10 +191,7 @@ function SiteFooter() {
     <footer className="border-t border-white/5 bg-d1 mt-20">
       <div className="max-w-7xl mx-auto px-6 py-12 grid gap-8 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <img src={logo.url} alt="PlayDen" className="h-10 w-10 object-contain" />
-            <span className="font-display text-xl font-bold text-white">PlayDen</span>
-          </div>
+          <BrandLockup size="md" className="mb-3" />
           <p className="text-sm text-muted-2 max-w-xs">Book. Play. Win. India's fastest way to book premium sports venues.</p>
         </div>
         <div>
