@@ -13,13 +13,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/playden-logo.png.asset.json";
+import { BrandLink, BrandLockup, BrandMark } from "@/components/brand";
 import { Toaster } from "sonner";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-d0 px-4">
       <div className="max-w-md text-center">
+        <BrandMark size="lg" className="mx-auto mb-6 animate-brand-pulse" />
         <h1 className="text-7xl font-display font-bold text-gradient-green">404</h1>
         <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
         <p className="mt-2 text-sm text-muted-2">The page you're looking for doesn't exist or has been moved.</p>
@@ -91,7 +92,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" },
       { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
     scripts: [
       { src: "https://checkout.razorpay.com/v1/checkout.js", defer: true },
@@ -152,10 +154,7 @@ function SiteNav() {
   return (
     <header className="sticky top-0 z-40 glass border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo.url} alt="PlayDen" className="h-10 w-10 object-contain" />
-          <span className="font-display text-xl font-bold tracking-tight text-white hidden sm:inline">PlayDen</span>
-        </Link>
+        <BrandLink size="md" className="shrink-0" />
         <nav className="hidden md:flex items-center gap-1">
           <Link to="/" className={linkCls("/")}>Home</Link>
           <Link to="/browse" className={linkCls("/browse")}>Browse</Link>
@@ -193,10 +192,7 @@ function SiteFooter() {
     <footer className="border-t border-white/5 bg-d1 mt-20">
       <div className="max-w-7xl mx-auto px-6 py-12 grid gap-8 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <img src={logo.url} alt="PlayDen" className="h-10 w-10 object-contain" />
-            <span className="font-display text-xl font-bold text-white">PlayDen</span>
-          </div>
+          <BrandLockup size="md" className="mb-3" />
           <p className="text-sm text-muted-2 max-w-xs">Book. Play. Win. India's fastest way to book premium sports venues.</p>
         </div>
         <div>
