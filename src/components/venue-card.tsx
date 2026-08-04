@@ -4,9 +4,9 @@ import { Star, MapPin } from "lucide-react";
 export function VenueCard({ v }: { v: any }) {
   const img = v.images?.[0] ?? "https://images.unsplash.com/photo-1459865264687-595d652de67e?w=800";
   return (
-    <Link to="/venues/$id" params={{ id: v.id }} className="card-surface overflow-hidden group animate-card-in block hover:border-g/40 transition-all">
+    <Link to="/venues/$id" params={{ id: v.id }} className="card-surface card-hover overflow-hidden group animate-card-in block">
       <div className="relative aspect-[4/3] overflow-hidden bg-d2">
-        <img src={img} alt={v.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+        <img src={img} alt={v.name} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent" />
         <div className="absolute top-3 left-3"><span className="chip-gold">{v.sport}</span></div>
         <div className="absolute top-3 right-3 chip"><Star className="w-3 h-3 fill-current" /> {Number(v.rating).toFixed(1)}</div>
