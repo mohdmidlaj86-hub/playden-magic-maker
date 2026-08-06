@@ -48,7 +48,7 @@ function Home() {
             Book. Play. <span className="text-gradient-green">Win.</span>
           </h1>
           <p className="mt-6 max-w-2xl mx-auto text-center text-lg text-muted-2 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-            India's fastest way to book premium turfs. Real-time slot availability, instant confirmation, zero hassle.
+            {"\n"}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3 animate-fade-up" style={{ animationDelay: "0.2s" }}>
             <Link to="/browse" className="btn-primary">Explore venues <ArrowRight className="w-4 h-4" /></Link>
