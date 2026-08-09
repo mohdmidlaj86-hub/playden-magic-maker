@@ -79,15 +79,6 @@ function Browse() {
       </div>
 
       <div className="card-surface p-4 mb-8 flex flex-col md:flex-row gap-3">
-        <div className="flex-1 relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-2" />
-          <input
-            defaultValue={search.q}
-            placeholder="Search turfs..."
-            className="input-dark pl-10"
-            onKeyDown={(e) => { if (e.key === "Enter") nav({ search: (p: any) => ({ ...p, q: (e.target as HTMLInputElement).value || undefined }) }); }}
-          />
-        </div>
         <select value={search.sport ?? ""} onChange={(e) => nav({ search: (p: any) => ({ ...p, sport: e.target.value || undefined }) })} className="input-dark md:w-40">
           <option value="">All sports</option>
           {SPORTS.map((s) => <option key={s} value={s}>{s}</option>)}
