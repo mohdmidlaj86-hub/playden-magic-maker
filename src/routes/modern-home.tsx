@@ -84,11 +84,9 @@ function ModernHomeDemo() {
           />
           {/* Mark with cinematic unblur reveal + light sweep */}
           <div className="relative z-10 overflow-hidden rounded-2xl">
-            <BrandMark
-              size="lg"
-              className="h-28 w-28 animate-brand-pulse"
-              style={{ animation: "logo-mask 1.5s cubic-bezier(0.22,1,0.36,1) both" }}
-            />
+            <div style={{ animation: "logo-mask 1.5s cubic-bezier(0.22,1,0.36,1) both" }}>
+              <BrandMark size="lg" className="h-28 w-28" />
+            </div>
             <span
               className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent"
               style={{ animation: "logo-sweep 1.1s ease-out 1.05s both" }}
