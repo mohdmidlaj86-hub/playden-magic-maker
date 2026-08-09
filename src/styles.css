@@ -78,6 +78,13 @@
 @keyframes logo-ring { 0%{opacity:0;transform:scale(0.8)} 40%{opacity:0.6} 100%{opacity:0;transform:scale(1.6)} }
 @keyframes text-fade-up { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
 @keyframes grain { 0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 20%{transform:translate(-15%,5%)} 30%{transform:translate(7%,-25%)} 40%{transform:translate(-5%,25%)} 50%{transform:translate(-15%,10%)} 60%{transform:translate(15%,0)} 70%{transform:translate(0%,15%)} 80%{transform:translate(3%,35%)} 90%{transform:translate(-10%,10%)} }
+@keyframes bg-reveal { 0%{opacity:0;transform:scale(1.12)} 100%{opacity:1;transform:scale(1)} }
+@keyframes logo-mask { 0%{opacity:0;transform:scale(.72) translateY(18px);filter:blur(14px) drop-shadow(0 0 0 rgba(0,232,122,0))} 55%{opacity:1;transform:scale(1.06) translateY(0);filter:blur(0) drop-shadow(0 0 34px rgba(0,232,122,.55))} 100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) drop-shadow(0 0 18px rgba(0,232,122,.32))} }
+@keyframes logo-sweep { 0%{opacity:0;transform:translateX(-140%) skewX(-18deg)} 25%{opacity:1} 100%{opacity:0;transform:translateX(140%) skewX(-18deg)} }
+@keyframes logo-halo { 0%{opacity:0;transform:scale(.5)} 45%{opacity:.55} 100%{opacity:0;transform:scale(2.1)} }
+@keyframes letter-in { 0%{opacity:0;transform:translateY(26px) rotateX(-55deg);filter:blur(6px)} 100%{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)} }
+@keyframes line-grow { 0%{transform:scaleX(0);opacity:0} 100%{transform:scaleX(1);opacity:1} }
+@keyframes float-slow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 
 :root {
   color-scheme: dark;
