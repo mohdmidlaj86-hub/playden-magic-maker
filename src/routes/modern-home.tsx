@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandMark } from "@/components/brand";
 import { ArrowRight } from "lucide-react";
+import turfNight from "@/assets/turf-night.jpg";
 
 export const Route = createFileRoute("/modern-home")({
   head: () => ({
@@ -13,11 +14,43 @@ export const Route = createFileRoute("/modern-home")({
 });
 
 function ModernHomeDemo() {
+  const word = "PlayDen".split("");
   return (
-    <div className="relative min-h-screen w-full bg-d0 flex flex-col items-center justify-center overflow-hidden px-6">
+    <div className="relative min-h-screen w-full bg-d1 flex flex-col items-center justify-center overflow-hidden px-6">
+      {/* Photographic base layer */}
+      <img
+        src={turfNight}
+        alt="Floodlit turf at night in Kasaragod"
+        width={1920}
+        height={1088}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+        style={{ animation: "bg-reveal 2.4s cubic-bezier(0.22,1,0.36,1) both" }}
+      />
+
+      {/* Colour mix: deep teal → emerald → midnight, instead of pure black */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 50% 15%, rgba(0,232,122,0.16) 0%, rgba(4,26,26,0.55) 38%, rgba(6,14,22,0.92) 72%, #06111a 100%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 mix-blend-soft-light opacity-70"
+        style={{
+          background:
+            "linear-gradient(160deg, rgba(0,232,122,0.20) 0%, rgba(13,21,32,0) 45%, rgba(245,197,24,0.14) 100%)",
+        }}
+      />
+      {/* Vignette for focus */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(75% 60% at 50% 50%, transparent 30%, rgba(3,8,12,0.85) 100%)" }}
+      />
+
       {/* Noise / grain overlay */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
           animation: "grain 8s steps(10) infinite",
@@ -25,42 +58,76 @@ function ModernHomeDemo() {
       />
 
       {/* Soft radial glow behind logo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-g/5 blur-[120px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[260px] h-[260px] rounded-full bg-gold/5 blur-[100px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-g/10 blur-[130px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[280px] h-[280px] rounded-full bg-gold/10 blur-[110px]" />
 
       {/* Logo reveal */}
       <div className="relative flex flex-col items-center text-center z-10">
-        <div className="relative mb-8" style={{ animation: "logo-reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) both" }}>
-          {/* Expanding ring */}
+        <div className="relative mb-8" style={{ animation: "float-slow 6s ease-in-out 2s infinite" }}>
+          {/* Halo bloom */}
+          <span
+            className="absolute inset-0 -m-10 rounded-full bg-g/25 blur-2xl"
+            style={{ animation: "logo-halo 1.9s cubic-bezier(0.22,1,0.36,1) both" }}
+          />
+          {/* Expanding rings */}
           <span
             className="absolute inset-0 rounded-full border border-g/30"
-            style={{ animation: "logo-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+            style={{ animation: "logo-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both" }}
           />
           <span
             className="absolute inset-0 rounded-full border border-g/10"
-            style={{ animation: "logo-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both" }}
+            style={{ animation: "logo-ring 2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both" }}
           />
-          <BrandMark size="lg" className="relative z-10 h-28 w-28 animate-brand-pulse" />
+          <span
+            className="absolute inset-0 rounded-full border border-gold/15"
+            style={{ animation: "logo-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both" }}
+          />
+          {/* Mark with cinematic unblur reveal + light sweep */}
+          <div className="relative z-10 overflow-hidden rounded-2xl">
+            <BrandMark
+              size="lg"
+              className="h-28 w-28 animate-brand-pulse"
+              style={{ animation: "logo-mask 1.5s cubic-bezier(0.22,1,0.36,1) both" }}
+            />
+            <span
+              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              style={{ animation: "logo-sweep 1.1s ease-out 1.05s both" }}
+            />
+          </div>
         </div>
 
-        {/* Wordmark */}
+        {/* Wordmark — letter by letter */}
         <h1
-          className="font-display text-5xl sm:text-7xl font-bold tracking-tight text-white mb-4"
-          style={{ animation: "text-fade-up 0.8s ease-out 0.9s both" }}
+          className="font-display text-5xl sm:text-7xl font-bold tracking-tight text-white mb-4 flex"
+          style={{ perspective: "600px" }}
         >
-          Play<span className="text-g">Den</span>
+          {word.map((ch, i) => (
+            <span
+              key={i}
+              className={i >= 4 ? "text-g inline-block" : "inline-block"}
+              style={{ animation: `letter-in 0.7s cubic-bezier(0.22,1,0.36,1) ${1 + i * 0.07}s both` }}
+            >
+              {ch}
+            </span>
+          ))}
         </h1>
+
+        {/* Accent rule */}
+        <span
+          className="mb-5 block h-px w-24 origin-left bg-gradient-to-r from-g via-gold to-transparent"
+          style={{ animation: "line-grow 0.9s cubic-bezier(0.22,1,0.36,1) 1.5s both" }}
+        />
 
         {/* Tagline */}
         <p
           className="text-muted-2 text-base sm:text-lg max-w-md mb-10 leading-relaxed"
-          style={{ animation: "text-fade-up 0.8s ease-out 1.1s both" }}
+          style={{ animation: "text-fade-up 0.8s ease-out 1.7s both" }}
         >
           Discover live turf slots across Kasaragod. Book in seconds, play tonight.
         </p>
 
         {/* Single CTA */}
-        <div style={{ animation: "text-fade-up 0.8s ease-out 1.3s both" }}>
+        <div style={{ animation: "text-fade-up 0.8s ease-out 1.9s both" }}>
           <Link
             to="/browse"
             className="btn-primary text-base px-8 py-4 group"
@@ -73,8 +140,8 @@ function ModernHomeDemo() {
 
       {/* Bottom scroll hint — subtle */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.25em] text-muted"
-        style={{ animation: "text-fade-up 0.8s ease-out 1.6s both" }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.25em] text-muted z-10"
+        style={{ animation: "text-fade-up 0.8s ease-out 2.2s both" }}
       >
         Kasaragod, Kerala
       </div>
