@@ -74,6 +74,10 @@
 @keyframes brand-pulse { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(0,232,122,.25))} 50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(0,232,122,.5))} }
 @keyframes brand-spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes logo-reveal { 0%{opacity:0;transform:scale(0.6) rotate(-8deg)} 60%{opacity:1;transform:scale(1.05) rotate(0deg)} 100%{opacity:1;transform:scale(1) rotate(0deg)} }
+@keyframes logo-ring { 0%{opacity:0;transform:scale(0.8)} 40%{opacity:0.6} 100%{opacity:0;transform:scale(1.6)} }
+@keyframes text-fade-up { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+@keyframes grain { 0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 20%{transform:translate(-15%,5%)} 30%{transform:translate(7%,-25%)} 40%{transform:translate(-5%,25%)} 50%{transform:translate(-15%,10%)} 60%{transform:translate(15%,0)} 70%{transform:translate(0%,15%)} 80%{transform:translate(3%,35%)} 90%{transform:translate(-10%,10%)} }
 
 :root {
   color-scheme: dark;

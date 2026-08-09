@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ModernHomeRouteImport } from './routes/modern-home'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BrowseRouteImport } from './routes/browse'
@@ -29,6 +30,11 @@ const TermsRoute = TermsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModernHomeRoute = ModernHomeRouteImport.update({
+  id: '/modern-home',
+  path: '/modern-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/browse': typeof BrowseRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/modern-home': typeof ModernHomeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/browse': typeof BrowseRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/modern-home': typeof ModernHomeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/browse': typeof BrowseRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/modern-home': typeof ModernHomeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/browse'
     | '/contact'
     | '/demo'
+    | '/modern-home'
     | '/privacy'
     | '/terms'
     | '/dashboard'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/browse'
     | '/contact'
     | '/demo'
+    | '/modern-home'
     | '/privacy'
     | '/terms'
     | '/dashboard'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '/browse'
     | '/contact'
     | '/demo'
+    | '/modern-home'
     | '/privacy'
     | '/terms'
     | '/_authenticated/dashboard'
@@ -162,6 +174,7 @@ export interface RootRouteChildren {
   BrowseRoute: typeof BrowseRoute
   ContactRoute: typeof ContactRoute
   DemoRoute: typeof DemoRoute
+  ModernHomeRoute: typeof ModernHomeRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   VenuesIdRoute: typeof VenuesIdRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modern-home': {
+      id: '/modern-home'
+      path: '/modern-home'
+      fullPath: '/modern-home'
+      preLoaderRoute: typeof ModernHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -268,6 +288,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrowseRoute: BrowseRoute,
   ContactRoute: ContactRoute,
   DemoRoute: DemoRoute,
+  ModernHomeRoute: ModernHomeRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   VenuesIdRoute: VenuesIdRoute,
