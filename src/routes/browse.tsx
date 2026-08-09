@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { listVenues } from "@/lib/venues.functions";
 import { VenueCard } from "@/components/venue-card";
-import { Search, MapPin, Navigation } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 import { z } from "zod";
 
 const searchSchema = z.object({
