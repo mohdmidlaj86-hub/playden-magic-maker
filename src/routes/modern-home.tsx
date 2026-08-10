@@ -61,38 +61,43 @@ function ModernHomeDemo() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-g/10 blur-[130px]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[280px] h-[280px] rounded-full bg-gold/10 blur-[110px]" />
 
-      {/* Logo reveal */}
+      {/* Logo reveal — crisp, premium, no fog */}
       <div className="relative flex flex-col items-center text-center z-10">
         <div className="relative mb-8" style={{ animation: "float-slow 6s ease-in-out 2s infinite" }}>
-          {/* Halo bloom */}
+          {/* Single slow rotating accent ring — clean, technical */}
           <span
-            className="absolute inset-0 -m-10 rounded-full bg-g/25 blur-2xl"
-            style={{ animation: "logo-halo 1.9s cubic-bezier(0.22,1,0.36,1) both" }}
+            className="absolute -inset-5 rounded-full border border-dashed border-g/30 pointer-events-none"
+            style={{ animation: "logo-spin-ring 14s linear infinite" }}
           />
-          {/* Expanding rings */}
+          {/* Subtle orbital dot */}
           <span
-            className="absolute inset-0 rounded-full border border-g/30"
-            style={{ animation: "logo-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both" }}
-          />
-          <span
-            className="absolute inset-0 rounded-full border border-g/10"
-            style={{ animation: "logo-ring 2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both" }}
-          />
-          <span
-            className="absolute inset-0 rounded-full border border-gold/15"
-            style={{ animation: "logo-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both" }}
-          />
-          {/* Mark with cinematic unblur reveal + light sweep */}
-          <div className="relative z-10 overflow-hidden rounded-2xl">
-            <div style={{ animation: "logo-mask 1.5s cubic-bezier(0.22,1,0.36,1) both" }}>
-              <BrandMark size="lg" className="h-28 w-28" />
+            className="absolute -inset-5 rounded-full pointer-events-none"
+            style={{ animation: "logo-spin-ring 14s linear infinite reverse" }}
+          >
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-g shadow-[0_0_8px_rgba(0,232,122,0.8)]" />
+          </span>
+
+          {/* Mark container — dark glass badge, crisp border, zero blur */}
+          <div
+            className="relative z-10 overflow-hidden rounded-2xl glass"
+            style={{
+              animation: "logo-card-reveal 1.2s cubic-bezier(0.22,1,0.36,1) both",
+              boxShadow: "0 24px 60px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
+            }}
+          >
+            <div className="p-5">
+              <BrandMark size="lg" className="h-28 w-28 !filter-none !drop-shadow-none" />
             </div>
+            {/* Crisp light sweep across the badge */}
             <span
-              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-              style={{ animation: "logo-sweep 1.1s ease-out 1.05s both" }}
+              className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              style={{ animation: "logo-shine 1.2s ease-out 1.1s both" }}
             />
+            {/* Top edge highlight */}
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-g/40 to-transparent" />
           </div>
         </div>
+
 
         {/* Wordmark — letter by letter */}
         <h1
