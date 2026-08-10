@@ -62,46 +62,37 @@ function ModernHomeDemo() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[280px] h-[280px] rounded-full bg-gold/10 blur-[110px]" />
 
       {/* Logo reveal — crisp, premium, no fog */}
-      <div className="relative flex flex-col items-center text-center z-10">
-        <div className="relative mb-8" style={{ animation: "float-slow 6s ease-in-out 2s infinite" }}>
+      <div className="relative flex flex-col items-center text-center z-10 w-full max-w-md sm:max-w-xl">
+        <div className="relative mb-7 sm:mb-8" style={{ animation: "float-slow 6s ease-in-out 2s infinite" }}>
           {/* Single slow rotating accent ring — clean, technical */}
           <span
-            className="absolute -inset-5 rounded-full border border-dashed border-g/30 pointer-events-none"
+            className="absolute -inset-3 sm:-inset-5 rounded-full border border-dashed border-g/30 pointer-events-none"
             style={{ animation: "logo-spin-ring 14s linear infinite" }}
           />
           {/* Subtle orbital dot */}
           <span
-            className="absolute -inset-5 rounded-full pointer-events-none"
+            className="absolute -inset-3 sm:-inset-5 rounded-full pointer-events-none"
             style={{ animation: "logo-spin-ring 14s linear infinite reverse" }}
           >
             <span className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-g shadow-[0_0_8px_rgba(0,232,122,0.8)]" />
           </span>
 
-          {/* Mark container — dark glass badge, crisp border, zero blur */}
+          {/* Mark — no badge, logo floats free */}
           <div
-            className="relative z-10 overflow-hidden rounded-2xl glass"
-            style={{
-              animation: "logo-card-reveal 1.2s cubic-bezier(0.22,1,0.36,1) both",
-              boxShadow: "0 24px 60px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
-            }}
+            className="relative z-10 flex items-center justify-center p-3 sm:p-4"
+            style={{ animation: "logo-card-reveal 1.2s cubic-bezier(0.22,1,0.36,1) both" }}
           >
-            <div className="p-5">
-              <BrandMark size="lg" className="h-28 w-28 !filter-none !drop-shadow-none" />
-            </div>
-            {/* Crisp light sweep across the badge */}
-            <span
-              className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-              style={{ animation: "logo-shine 1.2s ease-out 1.1s both" }}
+            <BrandMark
+              size="lg"
+              className="h-20 w-20 sm:h-28 sm:w-28 drop-shadow-[0_8px_28px_rgba(0,232,122,0.35)]"
             />
-            {/* Top edge highlight */}
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-g/40 to-transparent" />
           </div>
         </div>
 
 
         {/* Wordmark — letter by letter */}
         <h1
-          className="font-display text-5xl sm:text-7xl font-bold tracking-tight text-white mb-4 flex"
+          className="font-display text-[13vw] leading-none sm:text-7xl font-bold tracking-tight text-white mb-4 flex justify-center"
           style={{ perspective: "600px" }}
         >
           {word.map((ch, i) => (
@@ -117,13 +108,13 @@ function ModernHomeDemo() {
 
         {/* Accent rule */}
         <span
-          className="mb-5 block h-px w-24 origin-left bg-gradient-to-r from-g via-gold to-transparent"
+          className="mb-5 block h-px w-20 sm:w-24 origin-left bg-gradient-to-r from-g via-gold to-transparent"
           style={{ animation: "line-grow 0.9s cubic-bezier(0.22,1,0.36,1) 1.5s both" }}
         />
 
         {/* Tagline */}
         <p
-          className="text-muted-2 text-base sm:text-lg max-w-md mb-10 leading-relaxed"
+          className="text-muted-2 text-sm sm:text-lg max-w-xs sm:max-w-md mx-auto mb-8 sm:mb-10 leading-relaxed text-balance"
           style={{ animation: "text-fade-up 0.8s ease-out 1.7s both" }}
         >
           Discover live turf slots across Kasaragod. Book in seconds, play tonight.
