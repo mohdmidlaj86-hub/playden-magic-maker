@@ -64,19 +64,6 @@ function ModernHomeDemo() {
       {/* Logo reveal — crisp, premium, no fog */}
       <div className="relative flex flex-col items-center text-center z-10 w-full max-w-md sm:max-w-xl">
         <div className="relative mb-7 sm:mb-8" style={{ animation: "float-slow 6s ease-in-out 2s infinite" }}>
-          {/* Single slow rotating accent ring — clean, technical */}
-          <span
-            className="absolute -inset-3 sm:-inset-5 rounded-full border border-dashed border-g/30 pointer-events-none"
-            style={{ animation: "logo-spin-ring 14s linear infinite" }}
-          />
-          {/* Subtle orbital dot */}
-          <span
-            className="absolute -inset-3 sm:-inset-5 rounded-full pointer-events-none"
-            style={{ animation: "logo-spin-ring 14s linear infinite reverse" }}
-          >
-            <span className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-g shadow-[0_0_8px_rgba(0,232,122,0.8)]" />
-          </span>
-
           {/* Mark — no badge, logo floats free */}
           <div
             className="relative z-10 flex items-center justify-center p-3 sm:p-4"
