@@ -86,7 +86,6 @@
 @keyframes float-slow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 
 /* Crisp modern-home logo reveal keyframes */
-@keyframes logo-spin-ring { to { transform: rotate(360deg); } }
 @keyframes logo-card-reveal { 0%{opacity:0;transform:scale(.9) translateY(12px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
 @keyframes logo-shine { 0%{opacity:0;transform:translateX(-120%) skewX(-12deg)} 30%{opacity:1} 100%{opacity:0;transform:translateX(180%) skewX(-12deg)} }
 
