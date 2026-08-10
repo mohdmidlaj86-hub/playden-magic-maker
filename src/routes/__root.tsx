@@ -177,7 +177,7 @@ function SiteNav() {
       </div>
       <div className="md:hidden border-t border-white/5">
         <div className="max-w-7xl mx-auto flex justify-around py-2 text-xs">
-          <Link to="/" className={linkCls("/")}>Home</Link>
+          <Link to="/" className={`${linkCls("/")} text-g`}>Home</Link>
           <Link to="/browse" className={linkCls("/browse")}>Browse</Link>
           <Link to="/about" className={linkCls("/about")}>About</Link>
           <Link to="/contact" className={linkCls("/contact")}>Contact</Link>
