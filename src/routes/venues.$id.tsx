@@ -105,7 +105,7 @@ function VenuePage() {
             </div>
             {(venue as any).night_price_per_hour ? (
               <div className="text-sm text-muted-2 mb-4">
-                Night (6 PM – 6 AM): <span className="text-gold font-semibold">₹{Number((venue as any).night_price_per_hour).toLocaleString()}</span> / hour
+                Night (6 PM – 6 AM): <span className="font-semibold" style={{ color: "var(--color-gold)" }}>₹{Number((venue as any).night_price_per_hour).toLocaleString()}</span> / hour
               </div>
             ) : <div className="mb-4" />}
             <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Date</label>
