@@ -99,10 +99,15 @@ function VenuePage() {
           </div>
 
           <div className="card-surface p-6">
-            <div className="flex items-baseline gap-2 mb-4">
+            <div className="flex items-baseline gap-2 mb-1">
               <span className="font-display text-3xl font-bold text-g">₹{Number(venue.price_per_hour).toLocaleString()}</span>
-              <span className="text-sm text-muted-2">/ hour</span>
+              <span className="text-sm text-muted-2">/ hour · day (6 AM – 6 PM)</span>
             </div>
+            {(venue as any).night_price_per_hour ? (
+              <div className="text-sm text-muted-2 mb-4">
+                Night (6 PM – 6 AM): <span className="font-semibold" style={{ color: "var(--color-gold)" }}>₹{Number((venue as any).night_price_per_hour).toLocaleString()}</span> / hour
+              </div>
+            ) : <div className="mb-4" />}
             <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Date</label>
             <input type="date" value={selectedDate} min={new Date().toISOString().slice(0,10)} onChange={(e) => { setSelectedDate(e.target.value); setSelectedSlots([]); }} className="input-dark mb-4" />
             <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Time slots</label>

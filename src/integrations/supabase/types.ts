@@ -273,6 +273,7 @@ export type Database = {
           latitude: number | null
           longitude: number | null
           name: string
+          night_price_per_hour: number | null
           open_time: string
           owner_id: string | null
           price_per_hour: number
@@ -295,6 +296,7 @@ export type Database = {
           latitude?: number | null
           longitude?: number | null
           name: string
+          night_price_per_hour?: number | null
           open_time?: string
           owner_id?: string | null
           price_per_hour?: number
@@ -317,6 +319,7 @@ export type Database = {
           latitude?: number | null
           longitude?: number | null
           name?: string
+          night_price_per_hour?: number | null
           open_time?: string
           owner_id?: string | null
           price_per_hour?: number
