@@ -77,7 +77,7 @@ export function ModernHero({ stats }: { stats?: { venues: number; sports: number
           className="text-muted-2 text-sm sm:text-lg max-w-xs sm:max-w-md mx-auto mb-8 sm:mb-10 leading-relaxed text-balance"
           style={{ animation: "text-fade-up 0.8s ease-out 1.7s both" }}
         >
-          Discover live turf slots across Kasaragod. Book in seconds, play tonight.
+          {"\n"}
         </p>
 
         <div style={{ animation: "text-fade-up 0.8s ease-out 1.9s both" }}>
@@ -110,7 +110,7 @@ export function ModernHero({ stats }: { stats?: { venues: number; sports: number
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.25em] text-muted z-10"
         style={{ animation: "text-fade-up 0.8s ease-out 2.2s both" }}
       >
-        Kasaragod, Kerala
+        {"\n"}
       </div>
     </section>
   );
