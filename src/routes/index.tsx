@@ -3,7 +3,7 @@ import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { listVenues, homeStats } from "@/lib/venues.functions";
 import { VenueCard } from "@/components/venue-card";
 import { ModernHero } from "@/components/modern-hero";
-import { Zap, ShieldCheck, Clock } from "lucide-react";
+import { Zap, ShieldCheck, Clock, ArrowRight } from "lucide-react";
 
 
 const venuesQ = queryOptions({ queryKey: ["home-venues"], queryFn: () => listVenues() });
