@@ -109,35 +109,57 @@ function VenuePage() {
           </div>
 
           <div className="card-surface p-6">
-            <div className="flex items-baseline gap-2 mb-1">
-              <span className="font-display text-3xl font-bold text-g">₹{Number(venue.price_per_hour).toLocaleString()}</span>
-              <span className="text-sm text-muted-2">/ hour · day (6 AM – 6 PM)</span>
-            </div>
-            {(venue as any).night_price_per_hour ? (
-              <div className="text-sm text-muted-2 mb-4">
-                Night (6 PM – 6 AM): <span className="font-semibold" style={{ color: "var(--color-gold)" }}>₹{Number((venue as any).night_price_per_hour).toLocaleString()}</span> / hour
+            <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="rounded-xl p-3 border border-g/30" style={{ background: "color-mix(in srgb, var(--color-g) 14%, transparent)" }}>
+                <div className="text-[11px] uppercase tracking-wider text-muted-2">Day Price · 6 AM – 6 PM</div>
+                <div className="font-display text-2xl font-bold text-g">₹{dayPrice.toLocaleString()}<span className="text-xs font-normal text-muted-2">/hour</span></div>
               </div>
-            ) : <div className="mb-4" />}
+              <div className="rounded-xl p-3 border border-g/30" style={{ background: "color-mix(in srgb, var(--color-g) 16%, #021a10)" }}>
+                <div className="text-[11px] uppercase tracking-wider text-muted-2">Night Price · 6 PM – 6 AM</div>
+                <div className="font-display text-2xl font-bold text-g">₹{nightPrice.toLocaleString()}<span className="text-xs font-normal text-muted-2">/hour</span></div>
+              </div>
+            </div>
             <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Date</label>
-            <input type="date" value={selectedDate} min={new Date().toISOString().slice(0,10)} onChange={(e) => { setSelectedDate(e.target.value); setSelectedSlots([]); }} className="input-dark mb-4" />
+            <input type="date" value={selectedDate} min={new Date().toISOString().slice(0,10)} onChange={(e) => { setSelectedDate(e.target.value); setSelectedHours([]); }} className="input-dark mb-4" />
             <label className="block text-xs uppercase tracking-wider text-muted-2 mb-2">Time slots</label>
-            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-60 overflow-auto pr-1">
-              {slots.map((s: any) => {
-                const selected = selectedSlots.includes(s.id);
+            <div className="grid grid-cols-6 gap-2">
+              {HOUR_ORDER.map((h) => {
+                const night = isNight(h);
+                const booked = bookedHours.has(h);
+                const selected = selectedHours.includes(h);
                 return (
-                  <button key={s.id} disabled={s.is_booked} onClick={() => setSelectedSlots((p) => p.includes(s.id) ? p.filter(x=>x!==s.id) : [...p, s.id])} className={`text-xs py-2 rounded-lg border transition ${s.is_booked ? "opacity-30 line-through cursor-not-allowed border-white/5" : selected ? "bg-g text-d0 border-g font-bold" : "border-white/10 hover:border-g/50"}`}>{s.start_time.slice(0,5)}</button>
+                  <button
+                    key={h}
+                    disabled={booked}
+                    onClick={() => setSelectedHours((p) => p.includes(h) ? p.filter((x) => x !== h) : [...p, h])}
+                    title={`${hourLabel(h)} · ${night ? "Night" : "Day"} · ₹${priceFor(h).toLocaleString()}/hour`}
+                    className={`text-xs py-2 rounded-lg border font-medium transition ${booked ? "opacity-30 line-through cursor-not-allowed border-white/5" : selected ? "border-g font-bold" : "border-white/10 hover:border-g/60"}`}
+                    style={booked ? undefined : selected
+                      ? { background: "var(--color-g)", color: "var(--color-d0, #04080c)" }
+                      : { background: night ? "color-mix(in srgb, var(--color-g) 20%, #021a10)" : "color-mix(in srgb, var(--color-g) 28%, transparent)" }}
+                  >{hourLabel(h)}</button>
                 );
               })}
             </div>
-            {selectedSlots.length > 0 && (
+            <div className="flex items-center gap-4 mt-3 text-[11px] text-muted-2">
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{ background: "color-mix(in srgb, var(--color-g) 28%, transparent)" }} /> Day</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{ background: "color-mix(in srgb, var(--color-g) 20%, #021a10)" }} /> Night</span>
+            </div>
+            {orderedSelection.length > 0 && (
               <div className="mt-4 pt-4 border-t border-white/5 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-muted-2">{selectedSlots.length}h × ₹{venue.price_per_hour}</span><span>₹{total}</span></div>
-                <div className="flex justify-between font-bold text-white"><span>Advance (20%)</span><span className="text-g">₹{advance}</span></div>
-                <div className="flex justify-between text-xs text-muted-2"><span>Balance at venue</span><span>₹{total - advance}</span></div>
+                {orderedSelection.map((h) => (
+                  <div key={h} className="flex justify-between">
+                    <span className="text-muted-2">Selected: <span className="text-white font-medium">{hourLabel(h)}</span> · {isNight(h) ? "Night" : "Day"}</span>
+                    <span>₹{priceFor(h).toLocaleString()}/hour</span>
+                  </div>
+                ))}
+                <div className="flex justify-between font-bold text-white pt-2 border-t border-white/5"><span>Total ({orderedSelection.length}h)</span><span>₹{total.toLocaleString()}</span></div>
+                <div className="flex justify-between font-bold text-white"><span>Advance (20%)</span><span className="text-g">₹{advance.toLocaleString()}</span></div>
+                <div className="flex justify-between text-xs text-muted-2"><span>Balance at venue</span><span>₹{(total - advance).toLocaleString()}</span></div>
               </div>
             )}
-            <button onClick={() => bookMut.mutate()} disabled={selectedSlots.length === 0 || bookMut.isPending} className="btn-primary w-full mt-4">
-              {bookMut.isPending ? "Processing..." : selectedSlots.length ? `Book & pay ₹${advance}` : "Select slots"}
+            <button onClick={() => bookMut.mutate()} disabled={selectedHours.length === 0 || bookMut.isPending} className="btn-primary w-full mt-4">
+              {bookMut.isPending ? "Processing..." : selectedHours.length ? `Book & pay ₹${advance.toLocaleString()}` : "Select slots"}
             </button>
             {!session && <p className="text-xs text-muted-2 text-center mt-2">You'll be asked to sign in</p>}
           </div>
