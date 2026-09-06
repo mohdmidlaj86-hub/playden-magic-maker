@@ -47,10 +47,11 @@ function VenuePage() {
   const bookMut = useMutation({
     mutationFn: async () => {
       if (!session) { nav({ to: "/auth", search: { mode: "login", next: `/venues/${id}` } }); throw new Error("Please sign in"); }
-      const booking = await createBookingFn({ data: { venueId: id, slotIds: selectedSlots } });
+      const booking = await createBookingFn({ data: { venueId: id, date: selectedDate, hours: selectedHours } });
+      const bookedSlotIds = booking.slotIds;
       const order = await createOrderFn({ data: { bookingId: booking.bookingId } });
       if (order.mock || !order.keyId || !order.orderId) {
-        await confirmBookingFn({ data: { bookingId: booking.bookingId, slotIds: selectedSlots, paymentMethod: "test" } });
+        await confirmBookingFn({ data: { bookingId: booking.bookingId, slotIds: bookedSlotIds, paymentMethod: "test" } });
         return { ok: true, mock: true };
       }
       return new Promise<{ ok: true; mock?: boolean }>((resolve, reject) => {
