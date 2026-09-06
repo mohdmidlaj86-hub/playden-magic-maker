@@ -62,7 +62,7 @@ function VenuePage() {
           description: `Booking ${booking.bookingId.slice(0, 8)}`, order_id: order.orderId,
           handler: async (r: any) => {
             await verifyFn({ data: {
-              bookingId: booking.bookingId, slotIds: selectedSlots,
+              bookingId: booking.bookingId, slotIds: bookedSlotIds,
               razorpay_order_id: r.razorpay_order_id, razorpay_payment_id: r.razorpay_payment_id, razorpay_signature: r.razorpay_signature,
             } });
             resolve({ ok: true });
@@ -75,7 +75,7 @@ function VenuePage() {
     },
     onSuccess: (r) => {
       toast.success(r?.mock ? "Booking confirmed (test mode)" : "Payment successful!");
-      setSelectedSlots([]);
+      setSelectedHours([]);
       qc.invalidateQueries({ queryKey: ["slots", id] });
       qc.invalidateQueries({ queryKey: ["my-bookings"] });
       nav({ to: "/dashboard" });
