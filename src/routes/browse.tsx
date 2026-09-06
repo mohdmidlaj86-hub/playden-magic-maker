@@ -75,7 +75,7 @@ function Browse() {
       <div className="mb-8">
         <div className="chip-gold inline-flex mb-3"><MapPin className="w-3 h-3" /> Kasaragod, Kerala</div>
         <h1 className="font-display text-4xl font-bold mb-2">Turfs across Kasaragod district</h1>
-        <p className="text-muted-2">Real availability. Instant booking. See what's near you on the map.</p>
+        <p className="text-muted-2">{"\n"}</p>
       </div>
 
       <div className="card-surface p-4 mb-8 flex flex-col md:flex-row gap-3">
