@@ -20,12 +20,16 @@ export const Route = createFileRoute("/venues/$id")({
   component: VenuePage,
 });
 
+const HOUR_ORDER = [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2,3,4,5];
+const isNight = (h: number) => h >= 18 || h < 6;
+const hourLabel = (h: number) => `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? "AM" : "PM"}`;
+
 function VenuePage() {
   const { id } = Route.useParams();
   const nav = useNavigate();
   const qc = useQueryClient();
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
+  const [selectedHours, setSelectedHours] = useState<number[]>([]);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [photoIdx, setPhotoIdx] = useState(0);
   const [session, setSession] = useState<{ userId: string } | null>(null);
