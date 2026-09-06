@@ -86,7 +86,12 @@ function VenuePage() {
   if (!data) return <div className="max-w-7xl mx-auto px-6 py-20 text-center text-muted-2">Loading...</div>;
   const { venue, reviews } = data;
   const photos: string[] = (venue.images && venue.images.length ? venue.images : ["https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200"]);
-  const total = selectedSlots.length * Number(venue.price_per_hour);
+  const dayPrice = Number(venue.price_per_hour);
+  const nightPrice = (venue as any).night_price_per_hour != null ? Number((venue as any).night_price_per_hour) : dayPrice;
+  const priceFor = (h: number) => (isNight(h) ? nightPrice : dayPrice);
+  const bookedHours = new Set<number>((slots as any[]).filter((s) => s.is_booked).map((s) => Number(String(s.start_time).slice(0, 2))));
+  const orderedSelection = [...selectedHours].sort((a, b) => HOUR_ORDER.indexOf(a) - HOUR_ORDER.indexOf(b));
+  const total = orderedSelection.reduce((sum, h) => sum + priceFor(h), 0);
   const advance = Math.round(total * 0.2);
 
   return (
