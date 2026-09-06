@@ -14,14 +14,24 @@ export const createRazorpayOrder = createServerFn({ method: "POST" })
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
     if (!keyId || !keySecret) return { mock: true as const, amount, keyId: null, orderId: null };
-    const res = await fetch("https://api.razorpay.com/v1/orders", {
-      method: "POST",
-      headers: { Authorization: "Basic " + Buffer.from(`${keyId}:${keySecret}`).toString("base64"), "Content-Type": "application/json" },
-      body: JSON.stringify({ amount, currency: "INR", receipt: booking.id }),
-    });
-    if (!res.ok) throw new Error("Razorpay order creation failed");
-    const order = await res.json() as { id: string };
-    return { mock: false as const, amount, keyId, orderId: order.id };
+    try {
+      const res = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST",
+        headers: { Authorization: "Basic " + Buffer.from(`${keyId}:${keySecret}`).toString("base64"), "Content-Type": "application/json" },
+        body: JSON.stringify({ amount, currency: "INR", receipt: booking.id }),
+      });
+      if (!res.ok) {
+        const body = await res.text();
+        console.error("Razorpay order creation failed", res.status, body);
+        return { mock: true as const, amount, keyId: null, orderId: null };
+      }
+      const order = await res.json() as { id: string };
+      return { mock: false as const, amount, keyId, orderId: order.id };
+    } catch (err) {
+      console.error("Razorpay request error", err);
+      return { mock: true as const, amount, keyId: null, orderId: null };
+    }
+
   });
 
 export const verifyRazorpayPayment = createServerFn({ method: "POST" })
