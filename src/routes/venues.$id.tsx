@@ -89,7 +89,7 @@ function VenuePage() {
   const dayPrice = Number(venue.price_per_hour);
   const nightPrice = (venue as any).night_price_per_hour != null ? Number((venue as any).night_price_per_hour) : dayPrice;
   const priceFor = (h: number) => (isNight(h) ? nightPrice : dayPrice);
-  const bookedHours = new Set<number>((slots as any[]).filter((s) => s.is_booked).map((s) => Number(String(s.start_time).slice(0, 2))));
+  const bookedHours = new Set<number>((slots as any[]).filter((s) => s.is_booked || s.blocked).map((s) => Number(String(s.start_time).slice(0, 2))));
   const orderedSelection = [...selectedHours].sort((a, b) => HOUR_ORDER.indexOf(a) - HOUR_ORDER.indexOf(b));
   const total = orderedSelection.reduce((sum, h) => sum + priceFor(h), 0);
   const advance = Math.round(total * 0.2);

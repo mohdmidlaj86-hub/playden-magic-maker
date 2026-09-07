@@ -46,7 +46,7 @@ export const listSlots = createServerFn({ method: "GET" })
   .inputValidator((data: { venueId: string; date: string }) => data)
   .handler(async ({ data }) => {
     const sb = serverPublic();
-    const { data: rows, error } = await sb.from("slots").select("id,start_time,end_time,is_booked").eq("venue_id", data.venueId).eq("date", data.date).order("start_time");
+    const { data: rows, error } = await sb.from("slots").select("id,start_time,end_time,is_booked,blocked").eq("venue_id", data.venueId).eq("date", data.date).order("start_time");
     if (error) throw new Error(error.message);
     return rows ?? [];
   });

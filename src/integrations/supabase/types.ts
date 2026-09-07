@@ -142,6 +142,7 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          is_active: boolean
           phone: string | null
           updated_at: string
         }
@@ -150,6 +151,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id: string
+          is_active?: boolean
           phone?: string | null
           updated_at?: string
         }
@@ -158,6 +160,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          is_active?: boolean
           phone?: string | null
           updated_at?: string
         }
@@ -200,6 +203,7 @@ export type Database = {
       }
       slots: {
         Row: {
+          blocked: boolean
           booking_id: string | null
           created_at: string
           date: string
@@ -210,6 +214,7 @@ export type Database = {
           venue_id: string
         }
         Insert: {
+          blocked?: boolean
           booking_id?: string | null
           created_at?: string
           date: string
@@ -220,6 +225,7 @@ export type Database = {
           venue_id: string
         }
         Update: {
+          blocked?: boolean
           booking_id?: string | null
           created_at?: string
           date?: string
