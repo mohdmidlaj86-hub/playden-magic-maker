@@ -23,11 +23,13 @@ export const createBooking = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: existing, error: exErr } = await supabaseAdmin
-      .from("slots").select("id,start_time,is_booked")
+      .from("slots").select("id,start_time,is_booked,blocked")
       .eq("venue_id", data.venueId).eq("date", data.date)
       .in("start_time", hours.map(hh));
     if (exErr) throw new Error(exErr.message);
     if ((existing ?? []).some((s) => s.is_booked)) throw new Error("One or more hours are already booked");
+    if ((existing ?? []).some((s: any) => s.blocked)) throw new Error("One or more hours are unavailable");
+
 
     const byHour = new Map<number, string>();
     for (const s of existing ?? []) byHour.set(Number(String(s.start_time).slice(0, 2)), s.id);
