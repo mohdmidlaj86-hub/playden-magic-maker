@@ -139,6 +139,23 @@ html, body {
     border-radius: var(--radius-lg);
   }
 
+  .field {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+    color: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field:focus {
+    border-color: #00e87a;
+    box-shadow: 0 0 0 3px rgba(0,232,122,0.15);
+  }
+  .field option { color: #04080c; }
+
+
   .animate-fade-up { animation: fade-up 0.6s ease-out both; }
   .animate-card-in { animation: card-in 0.5s ease-out both; }
   .animate-float-y { animation: float-y 6s ease-in-out infinite; }
