@@ -47,6 +47,20 @@ function Dashboard() {
   );
 }
 
+function DisabledNotice() {
+  return (
+    <div className="card p-8 text-center">
+      <ShieldCheck className="w-8 h-8 mx-auto mb-3 text-gold" />
+      <h2 className="font-display text-2xl font-bold mb-2">Access paused</h2>
+      <p className="text-muted-2">
+        Your turf owner access has been paused by the PlayDen team. Please contact support at
+        midlu007ksd@gmail.com to restore it.
+      </p>
+    </div>
+  );
+}
+
+
 function TabBtn({ children, active, onClick }: any) {
   return <button onClick={onClick} className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition ${active ? "bg-g text-d0" : "text-muted-2 hover:text-white"}`}>{children}</button>;
 }
