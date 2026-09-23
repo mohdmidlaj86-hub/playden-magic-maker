@@ -40,7 +40,7 @@ function Dashboard() {
         <TabBtn active={tab==="profile"} onClick={() => setTab("profile")}><User className="w-4 h-4" /> Profile</TabBtn>
       </div>
       {tab === "customer" && <CustomerView />}
-      {tab === "owner" && (isOwner ? <OwnerView /> : <RequestOwner />)}
+      {tab === "owner" && (me.isActive === false ? <DisabledNotice /> : isOwner ? <OwnerView /> : <RequestOwner />)}
       {tab === "admin" && isAdmin && <AdminView />}
       {tab === "profile" && <ProfileView me={me} />}
     </div>
