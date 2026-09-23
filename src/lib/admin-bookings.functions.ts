@@ -96,16 +96,31 @@ export const adminUpdateBooking = createServerFn({ method: "POST" })
     if (data.status === "cancelled") {
       const { data: booking } = await context.supabase
         .from("bookings")
-        .select("venue_id,date,start_time")
+        .select("venue_id,date,start_time,end_time")
         .eq("id", data.id)
         .maybeSingle();
       if (booking) {
+        // Release every hour in the booked range, not just the first one.
+        const startHour = Number(String(booking.start_time).slice(0, 2));
+        const endHour = Number(String(booking.end_time).slice(0, 2));
+        const hours: string[] = [];
+        let h = startHour;
+        for (let i = 0; i < 24; i++) {
+          if (h === endHour) break;
+          hours.push(`${String(h).padStart(2, "0")}:00:00`);
+          h = (h + 1) % 24;
+        }
+        if (hours.length === 0) hours.push(`${String(startHour).padStart(2, "0")}:00:00`);
         await context.supabase
           .from("slots")
           .update({ is_booked: false, booking_id: null })
           .eq("venue_id", booking.venue_id)
           .eq("date", booking.date)
-          .eq("start_time", booking.start_time);
+          .in("start_time", hours);
+        await context.supabase
+          .from("slots")
+          .update({ is_booked: false, booking_id: null })
+          .eq("booking_id", data.id);
       }
     }
     return { ok: true };
