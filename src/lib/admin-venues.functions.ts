@@ -135,7 +135,7 @@ export const adminVenueSchedule = createServerFn({ method: "GET" })
       .eq("date", data.date);
     const { data: bookings } = await context.supabase
       .from("bookings")
-      .select("id,start_time,end_time,booking_status,total_amount,user_id")
+      .select("id,start_time,end_time,duration_hours,booking_status,total_amount,user_id")
       .eq("venue_id", data.venueId)
       .eq("date", data.date)
       .neq("booking_status", "cancelled");

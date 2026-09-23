@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { assertActiveAccount } from "@/lib/owner-guard";
 
 export const createVenue = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -19,6 +20,7 @@ export const createVenue = createServerFn({ method: "POST" })
   }).parse(raw))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    await assertActiveAccount(supabase, userId);
     const { data: v, error } = await supabase.from("venues").insert({ ...data, owner_id: userId, status: "pending" }).select().single();
     if (error) throw new Error(error.message);
     return v;
@@ -39,6 +41,7 @@ export const generateSlotsForVenue = createServerFn({ method: "POST" })
   }).parse(raw))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    await assertActiveAccount(supabase, userId);
     const { data: v } = await supabase.from("venues").select("id,owner_id,open_time,close_time").eq("id", data.venueId).maybeSingle();
     if (!v || v.owner_id !== userId) throw new Error("Not authorized");
     const rows: any[] = [];
