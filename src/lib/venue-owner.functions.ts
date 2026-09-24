@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin } from "@/lib/admin-guard";
 
 /**
  * Venue owner access is granted by a per-venue invitation code (no public sign-up).
@@ -296,9 +298,8 @@ export const ownerCancelBooking = createServerFn({ method: "POST" })
 
 /** Admin-only view of every venue's invitation code. */
 export const adminVenueInvites = createServerFn({ method: "GET" })
-  .middleware([(await import("@/integrations/supabase/auth-middleware")).requireSupabaseAuth])
+  .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { assertAdmin } = await import("@/lib/admin-guard");
     await assertAdmin(context.supabase, context.userId);
     const { data, error } = await context.supabase
       .from("venue_invites")

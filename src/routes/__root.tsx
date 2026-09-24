@@ -169,7 +169,8 @@ function SiteNav() {
             </>
           ) : (
             <>
-              <Link to="/auth" search={{ mode: "login" }} className="btn-ghost text-sm py-2 px-3">Sign in</Link>
+              <Link to="/owner" className="btn-ghost text-sm py-2 px-3 hidden sm:inline-flex">Venue Owner</Link>
+              <Link to="/auth" search={{ mode: "login" }} className="btn-ghost text-sm py-2 px-3">Login</Link>
               <Link to="/auth" search={{ mode: "register" }} className="btn-primary text-sm py-2 px-4">Get started</Link>
             </>
           )}
@@ -206,8 +207,8 @@ function SiteFooter() {
         <div>
           <h4 className="font-display text-sm uppercase tracking-wider text-white mb-3">For owners</h4>
           <ul className="space-y-2 text-sm text-muted-2">
-            <li><Link to="/auth" search={{ mode: "register" }} className="hover:text-g">List your venue</Link></li>
-            <li><Link to="/dashboard" className="hover:text-g">Owner dashboard</Link></li>
+            <li><Link to="/owner" className="hover:text-g">Venue owner login</Link></li>
+            <li><Link to="/contact" className="hover:text-g">Partner with PlayDen</Link></li>
           </ul>
         </div>
         <div>

@@ -26,7 +26,6 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [role, setRole] = useState<"customer" | "owner">("customer");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -41,7 +40,7 @@ function AuthPage() {
           email, password,
           options: {
             emailRedirectTo: `${window.location.origin}${next ?? "/dashboard"}`,
-            data: { full_name: name, phone, role },
+            data: { full_name: name, phone, role: "customer" },
           },
         });
         if (error) throw error;
@@ -70,8 +69,9 @@ function AuthPage() {
       <div className="card-surface p-8 w-full max-w-md animate-card-in">
         <div className="flex flex-col items-center mb-6">
           <BrandLockup size="lg" className="mb-3" />
+          <span className="chip mb-3">Player login</span>
           <h1 className="font-display text-3xl font-bold">{mode === "login" ? "Welcome back" : "Join PlayDen"}</h1>
-          <p className="text-sm text-muted-2 mt-1">{mode === "login" ? "Sign in to your account" : "Book turfs. List venues."}</p>
+          <p className="text-sm text-muted-2 mt-1">{mode === "login" ? "Sign in to book your turf" : "Book turfs across Kasaragod."}</p>
         </div>
 
         <button onClick={signInGoogle} className="btn-ghost w-full justify-center mb-4">
@@ -85,19 +85,17 @@ function AuthPage() {
             <>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" required maxLength={100} className="input-dark" />
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone" maxLength={20} className="input-dark" />
-              <div className="grid grid-cols-2 gap-2">
-                {(["customer","owner"] as const).map((r) => (
-                  <button type="button" key={r} onClick={() => setRole(r)} className={`p-3 rounded-lg border text-sm font-medium capitalize transition ${role===r ? "border-g bg-g/10 text-g" : "border-white/10 text-muted-2"}`}>
-                    {r === "customer" ? "Book venues" : "List venues"}
-                  </button>
-                ))}
-              </div>
             </>
           )}
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required className="input-dark" />
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required minLength={6} className="input-dark" />
           <button disabled={loading} type="submit" className="btn-primary w-full">{loading ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}</button>
         </form>
+
+        <div className="mt-6 pt-5 border-t border-white/10 text-center">
+          <p className="text-xs uppercase tracking-wider text-muted-2 mb-2">Own a turf?</p>
+          <Link to="/owner" className="btn-ghost w-full justify-center text-sm">Venue Owner login</Link>
+        </div>
 
         <p className="text-center text-sm text-muted-2 mt-4">
           {mode === "login" ? "New to PlayDen?" : "Already have an account?"}{" "}
