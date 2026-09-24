@@ -6,7 +6,7 @@ import { getMyRoles, updateProfile } from "@/lib/roles.functions";
 import { myBookings, cancelBooking, myPayments } from "@/lib/bookings.functions";
 import { adminListVenues, adminSetVenueStatus, adminStats } from "@/lib/admin.functions";
 import { toast } from "sonner";
-import { Calendar, Wallet, Building2, User, ShieldCheck, CheckCircle2, XCircle, ClipboardCheck, KeyRound } from "lucide-react";
+import { Calendar, Wallet, Building2, User, ShieldCheck, CheckCircle2, XCircle, ClipboardCheck } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [
