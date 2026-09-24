@@ -147,8 +147,8 @@ function DetailsTab({ code, venue }: { code: string; venue: any }) {
             night_price_per_hour: f.night_price_per_hour === "" ? null : Number(f.night_price_per_hour),
             open_time: f.open_time,
             close_time: f.close_time,
-            tags: f.tags.split(",").map((s) => s.trim()).filter(Boolean),
-            amenities: f.amenities.split(",").map((s) => s.trim()).filter(Boolean),
+            tags: f.tags.split(",").map((s: string) => s.trim()).filter(Boolean),
+            amenities: f.amenities.split(",").map((s: string) => s.trim()).filter(Boolean),
           },
         },
       });

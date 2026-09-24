@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { assertActiveAccount } from "@/lib/owner-guard";
 
 export const getMyRoles = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -25,14 +24,5 @@ export const updateProfile = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await supabase.from("profiles").update({ full_name: data.full_name, phone: data.phone }).eq("id", userId);
-    return { ok: true };
-  });
-
-export const requestOwnerRole = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { supabase, userId } = context;
-    await assertActiveAccount(supabase, userId);
-    await supabase.from("user_roles").upsert({ user_id: userId, role: "owner" as any }, { onConflict: "user_id,role" });
     return { ok: true };
   });

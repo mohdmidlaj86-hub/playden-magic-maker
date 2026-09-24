@@ -33,7 +33,7 @@ function OwnerGate() {
     setBusy(true);
     setError(null);
     try {
-      const venue = await signIn({ data: { code } });
+      await signIn({ data: { code } });
       localStorage.setItem(OWNER_CODE_KEY, code.trim().toUpperCase());
       nav({ to: "/owner/dashboard" });
     } catch {
