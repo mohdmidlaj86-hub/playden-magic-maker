@@ -21,6 +21,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as VenuesIdRouteImport } from './routes/venues.$id'
+import { Route as OwnerDashboardRouteImport } from './routes/owner/dashboard'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
@@ -88,6 +89,11 @@ const VenuesIdRoute = VenuesIdRouteImport.update({
   path: '/venues/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnerDashboardRoute = OwnerDashboardRouteImport.update({
+  id: '/owner/dashboard',
+  path: '/owner/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
   '/venues/$id': typeof VenuesIdRoute
   '/owner/': typeof OwnerIndexRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
   '/venues/$id': typeof VenuesIdRoute
   '/owner': typeof OwnerIndexRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/owner/dashboard': typeof OwnerDashboardRoute
   '/venues/$id': typeof VenuesIdRoute
   '/owner/': typeof OwnerIndexRoute
   '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin'
     | '/dashboard'
+    | '/owner/dashboard'
     | '/venues/$id'
     | '/owner/'
     | '/admin/bookings'
@@ -221,6 +231,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/dashboard'
+    | '/owner/dashboard'
     | '/venues/$id'
     | '/owner'
     | '/admin/bookings'
@@ -242,6 +253,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/owner/dashboard'
     | '/venues/$id'
     | '/owner/'
     | '/_authenticated/admin/bookings'
@@ -262,6 +274,7 @@ export interface RootRouteChildren {
   ModernHomeRoute: typeof ModernHomeRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  OwnerDashboardRoute: typeof OwnerDashboardRoute
   VenuesIdRoute: typeof VenuesIdRoute
   OwnerIndexRoute: typeof OwnerIndexRoute
 }
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/venues/$id'
       fullPath: '/venues/$id'
       preLoaderRoute: typeof VenuesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner/dashboard': {
+      id: '/owner/dashboard'
+      path: '/owner/dashboard'
+      fullPath: '/owner/dashboard'
+      preLoaderRoute: typeof OwnerDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -450,6 +470,7 @@ const rootRouteChildren: RootRouteChildren = {
   ModernHomeRoute: ModernHomeRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  OwnerDashboardRoute: OwnerDashboardRoute,
   VenuesIdRoute: VenuesIdRoute,
   OwnerIndexRoute: OwnerIndexRoute,
 }
