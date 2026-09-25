@@ -21,7 +21,7 @@ function Contact() {
         <h1 className="font-display text-4xl font-bold mb-4">Get in touch</h1>
         <p className="text-muted-2 mb-8">Questions, feedback, or want to list your venue? We'd love to hear from you.</p>
         <div className="space-y-4">
-          <a href="mailto:midlu007ksd@gmail.com" className="card-surface p-4 flex items-center gap-3 hover:border-g/40 transition"><Mail className="w-5 h-5 text-g" /> midlu007ksd@gmail.com</a>
+          <a href="mailto:midlu007ksd@gmail.com" className="card-surface p-4 flex items-center gap-3 hover:border-g/40 transition"><Mail className="w-5 h-5 text-g" />  playden003@gmail.com</a>
           <a href="tel:+917012118873" className="card-surface p-4 flex items-center gap-3 hover:border-g/40 transition"><Phone className="w-5 h-5 text-g" /> +91 7012118873</a>
           <div className="card-surface p-4 flex items-center gap-3"><MapPin className="w-5 h-5 text-g" /> kasaragod,kerala,india</div>
         </div>
