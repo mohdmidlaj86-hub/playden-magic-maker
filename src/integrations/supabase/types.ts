@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -34,6 +34,7 @@ export type Database = {
           user_id: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           advance_paid?: number
           balance_amount?: number
@@ -102,6 +103,7 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id: string
@@ -146,6 +148,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -175,6 +178,7 @@ export type Database = {
           user_id: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -213,6 +217,7 @@ export type Database = {
           start_time: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           booking_id?: string | null
@@ -252,6 +257,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -276,6 +282,7 @@ export type Database = {
           updated_at: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -328,6 +335,7 @@ export type Database = {
           tags: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           amenities?: string[]
