@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Approved venue photos readable" ON storage.objects;
