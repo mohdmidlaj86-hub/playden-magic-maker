@@ -90,6 +90,230 @@ export type Database = {
           },
         ]
       }
+      game_zone_bookings: {
+        Row: {
+          booking_status: string
+          created_at: string
+          ends_at: string
+          hold_expires_at: string
+          id: string
+          payment_status: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          resource_id: string
+          starts_at: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_status?: string
+          created_at?: string
+          ends_at: string
+          hold_expires_at?: string
+          id?: string
+          payment_status?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          resource_id: string
+          starts_at: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+          venue_id: string
+        }
+        Update: {
+          booking_status?: string
+          created_at?: string
+          ends_at?: string
+          hold_expires_at?: string
+          id?: string
+          payment_status?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          resource_id?: string
+          starts_at?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_zone_bookings_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "game_zone_resources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "game_zone_bookings_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      game_zone_resources: {
+        Row: {
+          created_at: string
+          description: string | null
+          hourly_rate: number
+          id: string
+          is_active: boolean
+          name: string
+          resource_type: string
+          session_duration_minutes: number
+          updated_at: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          hourly_rate?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          resource_type: string
+          session_duration_minutes?: number
+          updated_at?: string
+          venue_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          hourly_rate?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          resource_type?: string
+          session_duration_minutes?: number
+          updated_at?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_zone_resources_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gym_memberships: {
+        Row: {
+          amount_paid: number
+          created_at: string
+          ends_at: string
+          id: string
+          membership_status: string
+          payment_status: string
+          plan_id: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          starts_at: string
+          updated_at: string
+          user_id: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paid: number
+          created_at?: string
+          ends_at: string
+          id?: string
+          membership_status?: string
+          payment_status?: string
+          plan_id: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          starts_at: string
+          updated_at?: string
+          user_id: string
+          venue_id: string
+        }
+        Update: {
+          amount_paid?: number
+          created_at?: string
+          ends_at?: string
+          id?: string
+          membership_status?: string
+          payment_status?: string
+          plan_id?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          starts_at?: string
+          updated_at?: string
+          user_id?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gym_memberships_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "gym_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gym_memberships_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gym_plans: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          period_type: string
+          price: number
+          updated_at: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          period_type: string
+          price: number
+          updated_at?: string
+          venue_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          period_type?: string
+          price?: number
+          updated_at?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gym_plans_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -168,6 +392,49 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      review_photos: {
+        Row: {
+          created_at: string
+          id: string
+          object_path: string
+          review_id: string
+          user_id: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          object_path: string
+          review_id: string
+          user_id: string
+          venue_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          object_path?: string
+          review_id?: string
+          user_id?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_photos_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "review_photos_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reviews: {
         Row: {
@@ -315,10 +582,12 @@ export type Database = {
         Row: {
           address: string
           amenities: string[]
+          category: string | null
           city: string
           close_time: string
           created_at: string
           description: string | null
+          district: string | null
           id: string
           images: string[]
           latitude: number | null
@@ -339,10 +608,12 @@ export type Database = {
         Insert: {
           address: string
           amenities?: string[]
+          category?: string | null
           city: string
           close_time?: string
           created_at?: string
           description?: string | null
+          district?: string | null
           id?: string
           images?: string[]
           latitude?: number | null
@@ -362,10 +633,12 @@ export type Database = {
         Update: {
           address?: string
           amenities?: string[]
+          category?: string | null
           city?: string
           close_time?: string
           created_at?: string
           description?: string | null
+          district?: string | null
           id?: string
           images?: string[]
           latitude?: number | null
